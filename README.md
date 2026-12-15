@@ -26,7 +26,11 @@ uv sync
 uv run python -m unidesk.db   # create the tables
 ```
 
-The CBIT documents go in `data/cbit/` (not committed).
+The CBIT documents go in `data/cbit/` (not committed). Load them with:
+
+```bash
+uv run python -m unidesk.load
+```
 
 ## Build plan
 
