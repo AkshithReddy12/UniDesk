@@ -1,0 +1,24 @@
+[project]
+name = "unidesk"
+version = "0.1.0"
+description = "UniDesk: an AI support desk for CBIT students, built on public university documents"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3",
+    "pydantic-settings>=2.16",
+    "qdrant-client>=1.20",
+    "sqlalchemy>=2",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.17"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["data"]

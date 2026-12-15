@@ -1,0 +1,28 @@
+# Local databases for UniDesk.
+#   docker compose up -d     start
+#   docker compose down -v   stop and delete all data
+
+name: unidesk
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: unidesk
+      POSTGRES_PASSWORD: unidesk
+      POSTGRES_DB: unidesk
+    ports:
+      - "5433:5432" # 5433 avoids clashing with a locally installed Postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    ports:
+      - "6333:6333" # dashboard: http://localhost:6333/dashboard
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  postgres_data:
+  qdrant_data:

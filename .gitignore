@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Environment and secrets (keep .env.example)
+.venv/
+.venv-*/
+.env
+
+# Downloaded documents and local stores
+data/
+qdrant_storage/
