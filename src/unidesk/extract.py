@@ -26,7 +26,11 @@ MIN_TEXT_CHARS = 20
 
 # Parts of a web page that are not the page's own content.
 NOISE_TAGS = ["script", "style", "noscript", "header", "nav", "footer", "aside", "form", "iframe"]
-NOISE_WORDS = re.compile(r"menu|sidebar|widget|footer|header|breadcrumb|social|event|news|slider")
+
+# Sections of the CBIT site to drop: left-hand menus, the "social" banner, the old 2022
+# admissions popup (.pum) and the events/circulars sidebar repeated on every student page.
+# Note that .box-menu is kept, because it holds real links (e.g. on the Admissions page).
+NOISE_SECTIONS = ".adm-leftmenu, .menu, .ban-social, .pum, .deadlines"
 
 
 def clean(text: str) -> str:
@@ -47,16 +51,12 @@ def html_page(path: Path) -> str:
         tag.decompose()
     basic_text = clean((soup.body or soup).get_text("\n"))
 
-    for tag in soup.find_all(True):
-        if tag.decomposed:
-            continue
-        names = " ".join(tag.get("class") or []) + " " + (tag.get("id") or "")
-        if NOISE_WORDS.search(names.lower()):
-            tag.decompose()
+    for tag in soup.select(NOISE_SECTIONS):
+        tag.decompose()
     main = soup.find("main") or soup.find("article") or soup.body or soup
     text = clean(main.get_text("\n"))
 
-    # If the class-name filter removed nearly everything, keep the basic version instead.
+    # If the section filter removed nearly everything, keep the basic version instead.
     return text if len(text) >= MIN_TEXT_CHARS else basic_text
 
 
