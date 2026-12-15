@@ -29,7 +29,8 @@ uv run python -m unidesk.db   # create the tables
 The CBIT documents go in `data/cbit/` (not committed). Load them with:
 
 ```bash
-uv run python -m unidesk.load
+uv run python -m unidesk.load      # record each file
+uv run python -m unidesk.extract   # pull out the text, page by page
 ```
 
 ## Build plan
