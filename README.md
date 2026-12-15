@@ -23,6 +23,7 @@ to any private college system (ERP, results, payments).
 docker compose up -d      # PostgreSQL on port 5433, Qdrant on 6333
 cp .env.example .env      # then add your Gemini API key
 uv sync
+uv run python -m unidesk.db   # create the tables
 ```
 
 The CBIT documents go in `data/cbit/` (not committed).
