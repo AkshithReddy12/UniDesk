@@ -32,6 +32,7 @@ The CBIT documents go in `data/cbit/` (not committed). Load them with:
 uv run python -m unidesk.load      # record each file
 uv run python -m unidesk.extract   # pull out the text, page by page
 uv run python -m unidesk.ocr       # read scanned pages (about 10 minutes)
+uv run python -m unidesk.chunk     # split the text into searchable pieces
 ```
 
 The OCR step needs [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)
