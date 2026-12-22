@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     gemini_extraction_model: str = "gemini-3.5-flash-lite"
 
     embedding_model: str = "BAAI/bge-small-en-v1.5"
+    models_dir: Path = Path("data/models")  # downloaded embedding models
     data_dir: Path = Path("data/cbit")
 
 
