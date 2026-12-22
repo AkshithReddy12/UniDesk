@@ -33,10 +33,15 @@ uv run python -m unidesk.load      # record each file
 uv run python -m unidesk.extract   # pull out the text, page by page
 uv run python -m unidesk.ocr       # read scanned pages (about 10 minutes)
 uv run python -m unidesk.chunk     # split the text into searchable pieces
+uv run python -m unidesk.index     # add the pieces to Qdrant (1 to 2 hours on a laptop)
 ```
 
 The OCR step needs [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)
 installed and on your PATH.
+
+The index step downloads two small embedding models (65 MB) into `data/models` the first
+time, and can be stopped and re-run: it skips chunks that are already in Qdrant. If the
+download stalls, set `HF_HUB_DISABLE_XET=1` and run it again.
 
 ## Build plan
 
